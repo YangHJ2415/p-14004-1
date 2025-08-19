@@ -18,6 +18,7 @@ class MemberRepositoryTest {
     @Autowired
     private lateinit var memberRepository: MemberRepository
 
+    // 표준 JPA findById 메서드를 사용하여 ID로 회원을 조회하는 케이스를 테스트합니다.
     @Test
     @DisplayName("findById")
     fun t1() {
@@ -26,6 +27,7 @@ class MemberRepositoryTest {
         assertThat(member.id).isEqualTo(1)
     }
 
+    // QueryDSL을 사용한 findQById 메서드로 ID로 회원을 조회하는 케이스를 테스트합니다.
     @Test
     @DisplayName("findQById")
     fun t2() {
@@ -34,6 +36,7 @@ class MemberRepositoryTest {
         assertThat(member.id).isEqualTo(1)
     }
 
+    // 표준 JPA findByUsername 메서드를 사용하여 username으로 회원을 조회하는 케이스를 테스트합니다.
     @Test
     @DisplayName("findByUsername")
     fun t3() {
@@ -42,6 +45,7 @@ class MemberRepositoryTest {
         assertThat(member.username).isEqualTo("admin")
     }
 
+    // QueryDSL을 사용한 findQByUsername 메서드로 username으로 회원을 조회하는 케이스를 테스트합니다.
     @Test
     @DisplayName("findQByUsername")
     fun t4() {
@@ -50,6 +54,7 @@ class MemberRepositoryTest {
         assertThat(member.username).isEqualTo("admin")
     }
 
+    // 표준 JPA findByIdIn 메서드를 사용하여 여러 ID로 회원 목록을 조회하는 케이스를 테스트합니다.
     @Test
     @DisplayName("findByIdIn")
     fun t5() {
@@ -59,6 +64,7 @@ class MemberRepositoryTest {
         assertThat(members.map { it.id }).containsAnyOf(1, 2, 3)
     }
 
+    // QueryDSL을 사용한 findQByIdIn 메서드로 여러 ID로 회원 목록을 조회하는 케이스를 테스트합니다.
     @Test
     @DisplayName("findQByIdIn")
     fun t6() {
@@ -68,6 +74,7 @@ class MemberRepositoryTest {
         assertThat(members.map { it.id }).containsAnyOf(1, 2, 3)
     }
 
+    // 표준 JPA findByUsernameAndNickname 메서드를 사용하여 username과 nickname으로 회원을 조회하는 케이스를 테스트합니다.
     @Test
     @DisplayName("findByUsernameAndNickname")
     fun t7() {
@@ -77,6 +84,7 @@ class MemberRepositoryTest {
         assertThat(member.nickname).isEqualTo("관리자")
     }
 
+    // QueryDSL을 사용한 findQByUsernameAndNickname 메서드로 username과 nickname으로 회원을 조회하는 케이스를 테스트합니다.
     @Test
     @DisplayName("findQByUsernameAndNickname")
     fun t8() {
@@ -86,6 +94,8 @@ class MemberRepositoryTest {
         assertThat(member.nickname).isEqualTo("관리자")
     }
 
+    // Criteria API를 사용하여 username이 일치하고, password 또는 nickname 중 하나가 일치하는 회원을 조회하는 케이스를 테스트합니다.
+    // (password는 틀리고 nickname은 맞는 경우)
     @Test
     @DisplayName("findCByUsernameAndEitherPasswordOrNickname")
     fun t11() {
@@ -95,6 +105,8 @@ class MemberRepositoryTest {
         assertThat(members.any { it.username == "admin" && (it.password == "wrong-password" || it.nickname == "관리자") }).isTrue
     }
 
+    // QueryDSL을 사용하여 username이 일치하고, password 또는 nickname 중 하나가 일치하는 회원을 조회하는 케이스를 테스트합니다.
+    // (password는 틀리고 nickname은 맞는 경우)
     @Test
     @DisplayName("findQByUsernameAndPasswordOrNickname")
     fun t12() {
