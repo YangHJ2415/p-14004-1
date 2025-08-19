@@ -1,8 +1,11 @@
 package com.back.domain.member.member.repository
 
 import com.back.domain.member.member.entity.Member
-import org.springframework.data.jpa.repository.JpaRepository
 
 interface MemberRepositoryCustom{
-
+    fun findQById(id: Int): Member?
+    fun findQByUsername(username: String): Member?
+    fun findQByIdIn(ids: List<Int>): List<Member>
+    fun findQByUsernameAndNickname(username: String, nickname: String): Member?
+    fun findQByUsernameAndEitherPasswordOrNickname(username: String, password: String?, nickname: String?): List<Member>
 }
